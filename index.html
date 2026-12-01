@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clear Mind</title>
+<link rel="canonical" href="https://cm.janaka.me/">
+<meta property="og:url" content="https://cm.janaka.me/">
+<meta name="author" content="Janaka Premathilaka, https://janaka.me/">
+<meta property="og:title" content="Clear Mind: cool a hot mind in 3 minutes">
+<meta property="og:description" content="Free, one tap at a time. English · Deutsch · සිංහල. No account, nothing stored.">
+<meta name="description" content="Cool a hot mind in 3 minutes, one tap at a time. English · Deutsch · සිංහල. Free, no account, no tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Sinhala:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm friend who says almost nothing; one short line, one tap
+IDEA: a hot glass of water cooling down; the orb is the user's own temperature
+PICTURE: the orb on every screen, breathing and cooling from ember to lake blue as they move through
+COLOUR and TYPE: lake ink and water blue, ember for heat only; Manrope, Noto Sans Sinhala; very large type
+LAYOUT: one full-height screen at a time, orb top, one line, big tiles or one big button at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#eef5f7,#0b1a21);--panel:light-dark(#ffffff,#12262f);--ink:light-dark(#0e2a33,#e4f0f3);--mute:light-dark(#4d6770,#9db8c1);--line:light-dark(#d3e3e8,#24414c);--water:light-dark(#1f7f9f,#5cc2e0);--water2:light-dark(#d9eef5,#173a47);--ember:#e2603a;--focus:#e2a13a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Manrope,"Noto Sans Sinhala",system-ui,sans-serif;overflow-x:clip}
+html[lang=si] body{font-family:"Noto Sans Sinhala",Manrope,system-ui,sans-serif;line-height:1.75}
+main{max-width:620px;margin:auto;padding:0 max(4vw,14px) 40px}
+.top{display:flex;align-items:center;gap:8px;padding:12px 0;min-height:64px}
+.top .sp{flex:1}
+.ib{width:44px;height:44px;border-radius:50%;justify-content:center;padding:0;font-size:22px}
+.langs{display:flex;gap:4px}.langs button{padding:6px 10px;min-height:40px;border-radius:99px;font-size:14px}
+.sos{background:none;border:1.5px solid var(--ember);color:var(--ember);font-weight:800;font-size:14px;border-radius:99px;padding:6px 12px;min-height:40px}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 6px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.d{background:var(--water)}
+.screen{min-height:calc(100svh - 150px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:8px 0 20px}
+.screen>.end{margin-top:auto;width:100%;display:grid;gap:10px}
+.orb{--s:150px;--c:#ef8a3c;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(22px,5vw,30px);flex:none;
+background:radial-gradient(circle at 34% 28%,#ffffffa0 0 7%,transparent 26%),radial-gradient(circle at 50% 60%,var(--c),color-mix(in oklab,var(--c) 62%,#000));
+box-shadow:0 24px 70px color-mix(in oklab,var(--c) 45%,transparent),inset 0 -14px 30px #00000030;transition:background 1.5s,box-shadow 1.5s,transform 4s ease-in-out}
+.orb.big{--s:clamp(200px,58vw,260px)}
+.orb.in{transform:scale(1.15);transition:transform 4s ease-in-out,background 1.5s}.orb.out{transform:scale(.8);transition:transform 6s ease-in-out,background 1.5s}
+@media(prefers-reduced-motion:reduce){.orb,.orb.in,.orb.out{transition:none;transform:none}.card.fly{animation:none}}
+h1{font-size:clamp(40px,9vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(26px,6vw,34px);line-height:1.2;margin:0;text-wrap:balance}
+html[lang=si] h2{line-height:1.5}
+.sub{color:var(--mute);margin:0;font-size:17px}
+button,.btn{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 18px;min-height:56px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+button:hover{border-color:var(--water)}
+.go{background:var(--water);border-color:var(--water);color:light-dark(#fff,#04161d);font-weight:800;font-size:21px;min-height:64px;width:100%}
+.quiet{background:none;border:none;color:var(--mute);font-size:16px;min-height:48px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.levels button{flex-direction:column;padding:10px 4px;font-size:14px;font-weight:700;border-radius:20px}
+.levels i{width:clamp(36px,10vw,52px);aspect-ratio:1;border-radius:50%;display:block;background:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.tiles button{flex-direction:column;gap:4px;padding:14px 6px;font-size:15px;font-weight:700;line-height:1.25}
+.tiles b{font-size:34px;line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.two button{font-size:21px;font-weight:800;min-height:72px}
+.yes{border-color:var(--ember)}
+.card{background:var(--panel);border:2px solid var(--ember);border-radius:24px;padding:22px;width:100%;font-size:clamp(21px,5vw,26px);font-weight:700;line-height:1.35}
+.card.ok{border-color:var(--water)}
+.card small{display:block;font-size:17px;font-weight:600;color:var(--mute);margin-top:12px;line-height:1.5}
+.card.fly{animation:fly .7s ease-in forwards}
+@keyframes fly{to{transform:translate(60vw,-40px) rotate(18deg);opacity:0}}
+.fact{color:var(--mute);font-size:16px;margin:0}
+.pips{display:flex;gap:8px}.pips i{width:12px;height:12px;border-radius:50%;background:var(--line)}.pips i.d{background:var(--water)}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.icons div{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 4px;font-weight:700;font-size:15px}
+.icons b{display:block;font-size:32px}
+.score{font-size:clamp(56px,14vw,84px);font-weight:800;line-height:1}
+textarea{font:inherit;font-size:17px;width:100%;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink)}
+.more{border-top:1px solid var(--line);margin-top:30px;padding-top:6px}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;font-size:16px}
+details p,details li{font-size:16px}
+a{color:var(--water)}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff;font-weight:800}.credit{margin-top:6px}.credit a{font-weight:700}
+.ov{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:9}
+.ov>div{background:var(--panel);border-radius:22px;padding:24px;max-width:520px;font-size:17px}
+footer{text-align:center;font-size:14px;color:var(--mute);padding:20px 0}
+@media(max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.icons{grid-template-columns:repeat(2,minmax(0,1fr))}.langs button{padding:6px 8px}}
+</style></head><body>
+<main>
+<div class="top"><button class="ib" id="back" aria-label="Back" hidden>←</button><div class="sp"></div><nav class="langs" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button><button data-lang="si">සිං</button></nav><button class="sos" data-a="sos" data-t="sos"></button></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<section id="app" aria-live="polite"></section>
+<div class="more">
+  <details><summary data-t="waysSum"></summary><ol id="ways"></ol></details>
+  <details><summary data-t="habitsSum"></summary><div id="habits"></div></details>
+  <details><summary data-t="shareSum"></summary><p data-t="shareP"></p><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> <span data-t="waBtn"></span></a> <a class="btn" id="li" href="#" target="_blank" rel="noopener" data-t="shareLi"></a> <button data-a="copylink" data-t="copyLink"></button><p id="linkmsg"></p></details>
+  <details><summary data-t="srcSum"></summary><p data-t="srcP"></p><p><span data-t="srcL"></span> <a href="https://suttacentral.net/sn36.6/en/sujato">SN 36.6</a> · <a href="https://www.dhammatalks.net/suttacentral/sc2016/sc/en/mn20.html">MN 20</a> · <a href="https://suttacentral.net/mn10/en/sujato">MN 10</a> · <a href="https://suttacentral.net/an5.198/en/sujato">AN 5.198</a> · <a href="https://www.tripitaka.online/sutta/4800">tripitaka.online</a></p></details>
+</div>
+<footer><p data-t="footer"></p><p class="credit"><span data-t="madeBy"></span> <a href="https://janaka.me/" target="_blank" rel="noopener">Janaka Premathilaka · janaka.me</a></p></footer>
+</main>
+<div class="ov" id="ov" hidden><div role="dialog" aria-modal="true" aria-labelledby="ovh"><h2 id="ovh" data-t="helpSum"></h2><p data-t="helpP"></p><button class="go" data-a="closeov" data-t="close"></button></div></div>
+<script>
+{
+const SHARE_URL='https://cm.janaka.me/';
+const T={
+en:{
+lead:'Cool a hot, worried or stuck mind in about three minutes. See what really happened, drop what your mind is adding, and choose one calm next step.',
+quick:'Calm me first · 60 seconds',full:'Work through it · 3–5 min',
+words:['calm','cool','warm','hot','very hot'],outOf:'out of 10',
+names:['Check in','Cool the body','Spot the extra arrows','Watch it change','Choose a response','Re-check','Your plan'],
+stepOf:(i,n)=>`Step ${i} of 7 · ${n}`,back:'Back',
+s0h:'What is heating you up right now?',feel:(p,b)=>`${p}. You might feel ${b}.`,body:'Where do you feel it in your body?',hot:'How hot does it feel?',
+next0:'Cool the body first',next0q:'Look at what happened',small0:'Skip anything that does not help. If you are not safe, get help first (see below).',
+aria:'How hot does it feel, 0 to 10',sc0:'0 · calm',sc10:'10 · overwhelming',
+s1h:'Cool the body first.',s1p:'A hot mind lives in a hot body. Longer out-breaths tell your nervous system it is safe to settle. No need to fix the feeling yet.',
+br:['Slow breath · in 4, out 6','Double in-breath, long sigh out','I would rather use my senses'],
+groundT:'Look around and tick as you go:',ground:['5 things you can see','4 things you can touch','3 things you can hear','2 things you can smell','1 slow breath you can feel'],
+btSlow:'Breathe in gently through the nose for 4, then out slowly for 6. Follow the orb above.',btSigh:'Breathe in through the nose, then a short second sip of air on top, then a long, slow sigh out through the mouth.',
+start:'Start 60 seconds',small1:'No breath holding. Stop if you feel dizzy. Eyes open is fine.',quickNext:'I am cooler. Let me work it through',next1:'Look at what happened',
+bIn:'Breathe in',bInMore:'…and in a bit more',bSigh:'Long sigh out',bOut:'Breathe out',left:s=>`${s} seconds left`,bDone:'Done. Notice how your body feels now.',
+s2h:'One arrow hit you. How many is your mind adding?',
+s2p:'When something hurts, there is the <strong>first arrow</strong>: what actually happened. Then the mind often shoots <strong>second arrows</strong>: stories, demands and predictions. Those usually hurt more, and you can put them down.',
+first:'First arrow · what a camera would see',second:'Second arrows · tap any you are thinking',check:'Check it:',dropped:'Arrow put down.',dropBtn:'Put this arrow down',openBtn:'Yes, I am thinking this',
+dropMsg:(n,l)=>`You put down ${n} arrow${n>1?'s':''}. ${l?'':'Only the first arrow is left, and that one you can deal with.'}`,
+none:'None of these fit? Write your own below.',own:'Another thought my mind is adding:',opt:'Optional',stuck:'Still stuck on a thought? Open “Five ways to let it go” below the card.',next2:'Watch the feeling',
+s3h:'Watch the feeling change.',s3p:'Feelings are not fixed objects. They are more like weather. For 40 seconds, just watch it with curiosity, as if you were a scientist studying it.',
+watch:'Start watching · 40 seconds',sec:s=>`${s} seconds`,wDone:'Done. Now answer below: is it exactly the same?',
+s3q:'Is it exactly the same as a minute ago?',chg:['Stronger','About the same','A little softer','Much softer'],
+chgMsg:['That happens. Strong feelings can rise before they fall. You noticed it clearly, and that is the skill. Keep breathing out slowly.','Look closely: even a steady feeling flickers and shifts. You are watching it now, not drowning in it.','You just saw it with your own eyes: this feeling is changing. It is not permanent, and it is not you.'],
+see:'See it differently',next3:'Choose my response',
+s4h:'Choose a response you will be glad about tomorrow.',can:'Can I influence this?',yes:'Yes, at least part of it',no:'No, it is outside my control',
+yesMsg:'Then take one small, realistic action. You do not need to solve the whole thing today.',noMsg:'Then the work is acceptance. Accepting is not approving, giving up or dropping your boundaries. It frees your energy for what you can do.',
+prac:'A practical next step',my:'My next step',myHint:'(use the one above or write your own)',before:'Before I speak or send anything, I check:',
+checks:['It is true','It is helpful','It is said gently, not cruelly','It is the right time','I wish the other person well as I say it'],
+chkAll:'All five checks pass. Go ahead, calmly.',chkSome:n=>`${n} of 5. If one fails, change the words, the timing or the plan.`,chkNone:'If it is not true, helpful, gentle, timely and kind, it can wait.',next4:'Re-check my temperature',
+s5h:'How hot is it now?',s5p:b=>`You started at <strong>${b} / 10</strong>. Rate it again honestly; any answer is useful.`,
+kindH:'Optional: send one kind wish',kindP:'Goodwill cools anger and fear from the inside. Silently say: <em>“May I be at ease. May the other person be at ease too.”</em>',kindChk:'I did it',next5:'See my plan',
+down:d=>`You cooled down by ${d} point${d>1?'s':''}.`,same:'Same temperature, clearer view.',up:'It got hotter. Let us be kind about that.',
+mDown:'Notice what helped, so you can use it again next time.',mSame:'Unchanged is information, not failure. Try another round of breathing or talk to someone you trust.',mUp:'Stop the exercise if it is not helping. Reach out to someone you trust, and if distress is severe, see the support section below.',
+dH:'Arrows you put down',nH:'Your next step',copyPlan:'Copy my plan',another:'Another cooling round',newS:'New session',cpNote:'Your plan stays on your device unless you copy it somewhere.',copied:'Copied.',copyFail:'Copy was blocked here. Select and copy: ',
+plan:['Clear Mind · my plan','Situation','Felt in','Temperature','What happened','Arrows I put down','My own extra thought','Next step'],
+prompts:['Where in your body is it right now?','What is it like: hot, tight, heavy, buzzing?','Is it one solid thing, or does it move and pulse?','Name it softly: “this is anger”, “this is fear”.','Notice: it arrived, it is changing, it will pass.'],
+parts:['Chest','Throat','Stomach','Jaw','Shoulders','Head','Hands','Whole body','Not sure'],
+habits:['Two minutes of slow breathing','Notice one feeling without reacting to it','Catch one “extra arrow” thought','Do one kind act','Say thank you and mean it'],
+ways:[['Swap it','Replace the thought with a kinder, more useful one, the way a carpenter knocks out a rough peg with a smooth one.'],['See its cost','Ask: where does this thought lead? What does it do to me and to the people around me? Seeing the cost loosens the grip.'],['Look away','Deliberately move attention elsewhere: your surroundings, your hands, a simple task. You do not have to fight it, just stop feeding it.'],['Slow it down','Notice what is driving the thought, then relax that. Like a runner who walks, then stands, then sits.'],['A firm “not now”','If it still pushes in, say a calm, firm inner “No. Not now.” and return to what you are doing.']],
+waysSum:'Stuck thought? Five ways to let it go',habitsSum:'Daily practice: build the skill before you need it',habitsNote:'Ticks are kept only in this browser, for today.',
+shareSum:'Share Clear Mind with someone',shareP:'If this helped you, it may help a colleague, a friend or your team.',shareLi:'Share on LinkedIn',copyLink:'Copy link',
+helpSum:'When this guide is not enough',helpP:'If you are in danger, or might harm yourself or someone else, contact emergency services or a crisis line now. Switzerland: 143 (Die Dargebotene Hand), emergencies 144. Germany: 0800 111 0 111 or 0800 111 0 222, emergencies 112. Sri Lanka: 1926 (National Mental Health Helpline), ambulance 1990. UK: Samaritans 116 123. US: 988. For distress that is severe or lasts for weeks, please talk to a doctor or counsellor. Never use this guide to put up with abuse or to delay medical care.',
+srcSum:'Where these ideas come from',srcP:'These exercises adapt practical teachings from ancient contemplative psychology: the “two arrows” (pain versus the suffering we add), watching feelings change, five ways of letting go of stuck thoughts, and five checks before speaking. No belief or religion is needed: you test each idea against your own experience and keep only what works. This is a self-help reflection tool, not therapy or a clinically tested treatment.',srcL:'Original texts:',
+footer:'Free to use · No account · No tracking · Nothing you type leaves your device',
+cases:[
+{n:'Anger',p:'Someone insulted or upset me',b:'heat in the face, a tight jaw, the urge to hit back',f:'Someone said or did something I did not like.',
+ a:[['They did it on purpose to hurt me.','Maybe. Or they were careless, stressed or mistaken. I do not know yet.'],['I must answer right now.','Fast replies are usually the ones I regret. Later is still allowed.'],['If I let this go, I am weak.','Staying calm is strength. I can still set a clear boundary, calmly.']],
+ v:'Anger burns in my own house first. Who is getting burned right now?',x:'Do not send the angry message. Wait 20 minutes. If needed, say: “I want to talk about this, but not while we are both upset.”'},
+{n:'Anxiety',p:'I am afraid of what might happen',b:'a tight chest, fast breathing, a restless mind',f:'Something in the future is uncertain.',
+ a:[['The worst will definitely happen.','That is a prediction, not a fact. Most feared outcomes never arrive.'],['I must solve everything right now.','I only need the next step, not the whole staircase.'],['Feeling anxious means something is wrong.','Anxiety is a body alarm. Alarms can ring loudly when there is no fire.']],
+ v:'In this exact moment, right here, am I okay?',x:'Write down the one real risk, one action that reduces it, and a time to review it. Then return to what is in front of you.'},
+{n:'Overthinking',p:'I cannot stop replaying something',b:'a heavy head, tension behind the eyes',f:'A memory or an open question keeps coming back.',
+ a:[['If I think it through once more, I will find the answer.','The last fifty replays gave no new information. The next one will not either.'],['I have to know what they really meant.','I can ask them, or I can accept not knowing.'],['This must be important because it keeps coming.','Repetition is a habit of the mind, not a sign of truth.']],
+ v:'A thought can visit without me serving it tea.',x:'Write the question down once, so the mind can stop holding it. Then do one simple physical task for five minutes.'},
+{n:'Disrespect',p:'Someone ignored me or my advice',b:'hurt, heat, the urge to prove myself',f:'Someone did not reply or did not agree with me.',
+ a:[['They do not respect me.','I do not know their reasons. Busy, distracted or simply disagreeing are all possible.'],['They must listen to me.','Their choices are theirs. My choices are mine.'],['My worth depends on their agreement.','My value does not rise or fall with someone’s reply.']],
+ v:'Am I reacting to what they did, or to what I decided it means?',x:'Ask once, calmly: “Can you help me understand your view?” If it keeps happening, set a clear boundary.'},
+{n:'Work stress',p:'I am overloaded or criticised at work',b:'pressure, shallow breathing, the urge to rush',f:'There is a deadline, a workload or some feedback.',
+ a:[['Everything must be perfect and done now.','Not everything is urgent. Usually one or two things really matter today.'],['This criticism means I am not good enough.','Feedback is about a piece of work, not my whole person.'],['If I slow down, I will fall behind.','Rushing makes mistakes. A calm minute saves an hour.']],
+ v:'What is the one thing that matters most today?',x:'Pick the single most important task and start it. Ask your manager: “Which of these matters most this week?”'},
+{n:'Sadness or loss',p:'I have lost something or someone important',b:'heaviness in the chest, tears, tiredness',f:'I have lost something or someone that mattered.',
+ a:[['This pain will never end.','Grief comes in waves. Waves rise, and they also fall.'],['I should be over this by now.','There is no deadline for grief. Sadness shows how much it mattered.'],['Nothing will ever be good again.','That is today’s feeling speaking about all my tomorrows.']],
+ v:'Can I let the sadness be here, without adding a story about my whole future?',x:'Drink a glass of water. Message one person you trust. Do one gentle thing: a short walk, music, fresh air.'},
+{n:'Regret or guilt',p:'I made a mistake',b:'a sinking stomach, the urge to hide',f:'I did something I wish I had not done.',
+ a:[['I am a bad person.','I am a person who made a mistake, like every human who ever lived.'],['I cannot forgive myself.','Punishing myself repairs nothing. Learning and repairing do.'],['Everyone will think badly of me forever.','People remember how I respond to a mistake more than the mistake.']],
+ v:'What can I repair, learn, or prevent next time?',x:'Acknowledge it. Apologise if that is right. Write one change so it does not happen again.'},
+{n:'Comparison',p:'Someone else has what I want',b:'tightness, a restless dissatisfaction',f:'Another person has something I would like.',
+ a:[['Their success means I have failed.','Their win takes nothing from my path.'],['I am behind in life.','I am comparing my inside to their outside highlights.'],['It is not fair.','Maybe not. But resentment costs me, not them.']],
+ v:'Can I be glad for them, even a little? Notice how that feels compared with envy.',x:'Name the value behind the envy (growth, security, recognition) and take one small step toward it today.'},
+{n:'Money worry',p:'Money or security is worrying me',b:'a knot in the stomach, racing “what ifs”',f:'There is a bill, a debt or an uncertain income.',
+ a:[['I will lose everything.','That is the mind’s worst-case film. What are the actual numbers?'],['I have to fix it all today.','Money problems are solved by plans, step by step, not by worry at 2 a.m.'],['I am a failure for being in this situation.','Money trouble is common and solvable. It does not measure my worth.']],
+ v:'Which numbers do I actually know, and what is missing?',x:'Write three things: what is due, when, and what you have. Then make one call to a creditor, adviser or free debt-advice service.'},
+{n:'Physical pain',p:'Pain or discomfort is distressing me',b:'the sensation itself, plus bracing around it',f:'There is a real sensation in my body.',
+ a:[['This will never end.','Pain changes moment to moment. It pulses, shifts and eases a little.'],['I cannot bear this.','I only have to meet this one moment. And then this one.'],['Something terrible must be wrong.','Worry adds a second layer. If symptoms are new, severe or lasting, get checked, then let the worry rest.']],
+ v:'Pain is the first arrow. Fear and resistance are the second. I cannot always remove the first, but I can stop adding the second.',x:'Soften the muscles around the pain and adjust your position. Seek medical care for new, severe or lasting symptoms.'},
+{n:'Loneliness',p:'I feel isolated or rejected',b:'an ache, a feeling of emptiness',f:'I feel disconnected, or someone turned me away.',
+ a:[['Nobody cares about me.','That is a feeling, not a survey. Some people would be glad to hear from me.'],['It will always be like this.','This is a season, not a sentence.'],['Reaching out would be embarrassing.','Most people feel happy when someone thinks of them.']],
+ v:'Is this a fact about everyone, or a conclusion from this one moment?',x:'Send one low-pressure message: “Thought of you today. How are you?”'},
+{n:'Unwanted change',p:'Something changed against my wishes',b:'resistance, tension, disbelief',f:'Something changed that I did not want.',
+ a:[['This should not have happened.','It did happen. Fighting a fact uses energy I need for the next step.'],['Things were better before.','Everything changes, including this new situation.'],['I have lost all control.','I lost control of this one thing. I still choose my response.']],
+ v:'Accepting a fact is not approving it. It is simply where I start from.',x:'Name one thing to accept and one small thing you can change. Do the small thing today.'}]},
+
+de:{
+lead:'Einen heißen, ängstlichen oder festgefahrenen Kopf in etwa drei Minuten abkühlen. Sehen, was wirklich passiert ist, ablegen, was der Kopf dazudichtet, und einen ruhigen nächsten Schritt wählen.',
+quick:'Erst beruhigen · 60 Sekunden',full:'Schritt für Schritt · 3–5 Min.',
+words:['ruhig','kühl','warm','heiß','sehr heiß'],outOf:'von 10',
+names:['Einchecken','Den Körper abkühlen','Zusätzliche Pfeile erkennen','Das Gefühl beobachten','Eine Antwort wählen','Neu einschätzen','Dein Plan'],
+stepOf:(i,n)=>`Schritt ${i} von 7 · ${n}`,back:'Zurück',
+s0h:'Was bringt dich gerade zum Kochen?',feel:(p,b)=>`${p}. Vielleicht spürst du ${b}.`,body:'Wo spürst du es im Körper?',hot:'Wie heiß fühlt es sich an?',
+next0:'Erst den Körper abkühlen',next0q:'Anschauen, was passiert ist',small0:'Überspring alles, was nicht hilft. Wenn du nicht in Sicherheit bist, hol dir zuerst Hilfe (siehe unten).',
+aria:'Wie heiß fühlt es sich an, 0 bis 10',sc0:'0 · ruhig',sc10:'10 · überwältigend',
+s1h:'Zuerst den Körper abkühlen.',s1p:'Ein heißer Kopf wohnt in einem heißen Körper. Längeres Ausatmen signalisiert dem Nervensystem, dass es zur Ruhe kommen darf. Du musst das Gefühl noch nicht verändern.',
+br:['Langsam atmen · ein 4, aus 6','Doppelt einatmen, lang ausseufzen','Lieber mit meinen Sinnen'],
+groundT:'Schau dich um und hake ab:',ground:['5 Dinge, die du siehst','4 Dinge, die du berühren kannst','3 Dinge, die du hörst','2 Dinge, die du riechst','1 langsamer Atemzug, den du spürst'],
+btSlow:'Atme sanft durch die Nase ein und zähle bis 4, dann langsam aus bis 6. Folge der Kugel oben.',btSigh:'Atme durch die Nase ein, nimm oben drauf noch einen kurzen zweiten Atemzug, dann lass die Luft lang und langsam durch den Mund ausströmen.',
+start:'60 Sekunden starten',small1:'Nicht die Luft anhalten. Hör auf, wenn dir schwindlig wird. Augen offen ist völlig in Ordnung.',quickNext:'Ich bin ruhiger. Weiter Schritt für Schritt',next1:'Anschauen, was passiert ist',
+bIn:'Einatmen',bInMore:'…und noch ein bisschen',bSigh:'Lang ausatmen',bOut:'Ausatmen',left:s=>`noch ${s} Sekunden`,bDone:'Fertig. Spür nach, wie sich dein Körper jetzt anfühlt.',
+s2h:'Ein Pfeil hat dich getroffen. Wie viele schießt dein Kopf hinterher?',
+s2p:'Wenn etwas wehtut, gibt es den <strong>ersten Pfeil</strong>: das, was tatsächlich passiert ist. Dann schießt der Kopf oft <strong>zweite Pfeile</strong> hinterher: Geschichten, Forderungen, Vorhersagen. Die tun meist mehr weh, und du kannst sie ablegen.',
+first:'Erster Pfeil · was eine Kamera sehen würde',second:'Zweite Pfeile · tippe an, was du gerade denkst',check:'Prüf es:',dropped:'Pfeil abgelegt.',dropBtn:'Diesen Pfeil ablegen',openBtn:'Ja, das denke ich gerade',
+dropMsg:(n,l)=>`Du hast ${n} Pfeil${n>1?'e':''} abgelegt. ${l?'':'Übrig ist nur noch der erste Pfeil, und um den kannst du dich kümmern.'}`,
+none:'Passt nichts davon? Schreib unten deinen eigenen Gedanken.',own:'Noch ein Gedanke, den mein Kopf dazudichtet:',opt:'Optional',stuck:'Hängst du immer noch an einem Gedanken? Öffne unter der Karte „Fünf Wege, ihn loszulassen“.',next2:'Das Gefühl beobachten',
+s3h:'Beobachte, wie sich das Gefühl verändert.',s3p:'Gefühle sind keine festen Gegenstände. Sie sind eher wie Wetter. Beobachte es 40 Sekunden lang einfach neugierig, wie jemand, der forscht.',
+watch:'Beobachten starten · 40 Sekunden',sec:s=>`${s} Sekunden`,wDone:'Fertig. Beantworte jetzt unten: Ist es genau gleich?',
+s3q:'Ist es genau so wie vor einer Minute?',chg:['Stärker','Ungefähr gleich','Etwas schwächer','Viel schwächer'],
+chgMsg:['Das kommt vor. Starke Gefühle können ansteigen, bevor sie abflauen. Du hast es klar bemerkt, und genau das ist die Fähigkeit. Atme weiter langsam aus.','Schau genau hin: Auch ein gleichbleibendes Gefühl flackert und verschiebt sich. Du beobachtest es jetzt, statt darin unterzugehen.','Du hast es mit eigenen Augen gesehen: Dieses Gefühl verändert sich. Es ist nicht dauerhaft, und es ist nicht du.'],
+see:'Sieh es anders',next3:'Meine Antwort wählen',
+s4h:'Wähle eine Antwort, über die du morgen froh bist.',can:'Kann ich das beeinflussen?',yes:'Ja, zumindest einen Teil',no:'Nein, das liegt außerhalb meiner Kontrolle',
+yesMsg:'Dann mach einen kleinen, realistischen Schritt. Du musst nicht heute alles lösen.',noMsg:'Dann geht es ums Annehmen. Annehmen heißt nicht gutheißen, aufgeben oder deine Grenzen fallen lassen. Es macht Energie frei für das, was du tun kannst.',
+prac:'Ein praktischer nächster Schritt',my:'Mein nächster Schritt',myHint:'(nimm den oben oder schreib deinen eigenen)',before:'Bevor ich etwas sage oder abschicke, prüfe ich:',
+checks:['Es ist wahr','Es ist hilfreich','Es ist freundlich gesagt, nicht verletzend','Es ist der richtige Zeitpunkt','Ich wünsche der anderen Person dabei Gutes'],
+chkAll:'Alle fünf Prüfungen bestanden. Mach es, in Ruhe.',chkSome:n=>`${n} von 5. Wenn eine nicht passt, ändere die Worte, den Zeitpunkt oder den Plan.`,chkNone:'Wenn es nicht wahr, hilfreich, freundlich, rechtzeitig und wohlwollend ist, kann es warten.',next4:'Meine Temperatur neu messen',
+s5h:'Wie heiß ist es jetzt?',s5p:b=>`Du hast bei <strong>${b} / 10</strong> angefangen. Schätz es noch einmal ehrlich ein; jede Antwort ist nützlich.`,
+kindH:'Optional: ein freundlicher Wunsch',kindP:'Wohlwollen kühlt Ärger und Angst von innen. Sag still: <em>„Möge ich zur Ruhe kommen. Möge auch die andere Person zur Ruhe kommen.“</em>',kindChk:'Gemacht',next5:'Meinen Plan ansehen',
+down:d=>`Du bist um ${d} Punkt${d>1?'e':''} abgekühlt.`,same:'Gleiche Temperatur, klarerer Blick.',up:'Es ist heißer geworden. Sei freundlich mit dir.',
+mDown:'Merk dir, was geholfen hat, damit du es nächstes Mal wieder nutzen kannst.',mSame:'Unverändert ist eine Information, kein Versagen. Versuch noch eine Atemrunde oder sprich mit jemandem, dem du vertraust.',mUp:'Hör mit der Übung auf, wenn sie nicht hilft. Melde dich bei jemandem, dem du vertraust; bei starker Belastung sieh dir unten den Abschnitt zur Unterstützung an.',
+dH:'Pfeile, die du abgelegt hast',nH:'Dein nächster Schritt',copyPlan:'Meinen Plan kopieren',another:'Noch eine Abkühlrunde',newS:'Neue Sitzung',cpNote:'Dein Plan bleibt auf deinem Gerät, solange du ihn nicht irgendwohin kopierst.',copied:'Kopiert.',copyFail:'Kopieren ist hier blockiert. Markieren und kopieren: ',
+plan:['Clear Mind · mein Plan','Situation','Gespürt in','Temperatur','Was passiert ist','Abgelegte Pfeile','Mein eigener Zusatzgedanke','Nächster Schritt'],
+prompts:['Wo im Körper ist es gerade?','Wie fühlt es sich an: heiß, eng, schwer, kribbelnd?','Ist es ein fester Block, oder bewegt und pulsiert es?','Benenne es sanft: „Das ist Ärger“, „Das ist Angst“.','Bemerke: Es ist gekommen, es verändert sich, es wird vergehen.'],
+parts:['Brust','Hals','Bauch','Kiefer','Schultern','Kopf','Hände','Ganzer Körper','Weiß nicht'],
+habits:['Zwei Minuten langsam atmen','Ein Gefühl bemerken, ohne darauf zu reagieren','Einen „zweiten Pfeil“ ertappen','Eine freundliche Tat','Danke sagen und es so meinen'],
+ways:[['Austauschen','Ersetze den Gedanken durch einen freundlicheren, nützlicheren, so wie ein Schreiner einen groben Holzzapfen mit einem feinen heraustreibt.'],['Die Kosten sehen','Frag dich: Wohin führt mich dieser Gedanke? Was macht er mit mir und den Menschen um mich? Wer die Kosten sieht, lockert den Griff.'],['Wegschauen','Lenk die Aufmerksamkeit bewusst woandershin: deine Umgebung, deine Hände, eine einfache Aufgabe. Du musst nicht dagegen kämpfen, nur aufhören, ihn zu füttern.'],['Verlangsamen','Bemerke, was den Gedanken antreibt, und entspanne das. Wie ein Läufer, der erst geht, dann steht, dann sich setzt.'],['Ein klares „Jetzt nicht“','Wenn er sich weiter aufdrängt, sag innerlich ruhig und bestimmt: „Nein. Jetzt nicht.“ und kehr zu dem zurück, was du gerade tust.']],
+waysSum:'Festgefahrener Gedanke? Fünf Wege, ihn loszulassen',habitsSum:'Tägliche Übung: die Fähigkeit aufbauen, bevor du sie brauchst',habitsNote:'Die Häkchen werden nur in diesem Browser und nur für heute gespeichert.',
+shareSum:'Clear Mind mit jemandem teilen',shareP:'Wenn es dir geholfen hat, hilft es vielleicht auch einer Kollegin, einem Freund oder deinem Team.',shareLi:'Auf LinkedIn teilen',copyLink:'Link kopieren',
+helpSum:'Wenn diese Anleitung nicht reicht',helpP:'Wenn du in Gefahr bist oder dir oder jemand anderem etwas antun könntest, ruf jetzt den Notruf oder eine Krisenhotline an. Schweiz: Die Dargebotene Hand 143, Notruf 144. Deutschland: TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222 (kostenlos, rund um die Uhr), Notruf 112. Österreich: TelefonSeelsorge 142. Bei starker oder wochenlanger Belastung sprich bitte mit einer Ärztin, einem Arzt oder einer Beratungsstelle. Nutze diese Anleitung nie, um Missbrauch auszuhalten oder medizinische Hilfe hinauszuzögern.',
+srcSum:'Woher diese Ideen kommen',srcP:'Diese Übungen beruhen auf praktischen Lehren der alten kontemplativen Psychologie: die „zwei Pfeile“ (Schmerz und das Leid, das wir hinzufügen), Gefühle beim Verändern beobachten, fünf Wege, festgefahrene Gedanken loszulassen, und fünf Prüfungen vor dem Sprechen. Kein Glaube nötig: Du prüfst jede Idee an deiner eigenen Erfahrung und behältst nur, was funktioniert. Dies ist ein Selbsthilfe-Werkzeug zur Reflexion, keine Therapie und keine klinisch geprüfte Behandlung.',srcL:'Originaltexte (Englisch):',
+footer:'Kostenlos · Kein Konto · Kein Tracking · Nichts, was du eingibst, verlässt dein Gerät',
+cases:[
+{n:'Ärger',p:'Jemand hat mich beleidigt oder verärgert',b:'Hitze im Gesicht, einen angespannten Kiefer, den Drang zurückzuschlagen',f:'Jemand hat etwas gesagt oder getan, das mir nicht gefallen hat.',
+ a:[['Die haben das absichtlich gemacht, um mich zu verletzen.','Vielleicht. Oder sie waren unachtsam, gestresst oder haben sich geirrt. Ich weiß es noch nicht.'],['Ich muss sofort antworten.','Schnelle Antworten sind meist die, die ich bereue. Später ist auch erlaubt.'],['Wenn ich das durchgehen lasse, bin ich schwach.','Ruhig bleiben ist Stärke. Ich kann trotzdem eine klare Grenze setzen, ruhig.']],
+ v:'Ärger brennt zuerst im eigenen Haus. Wer verbrennt sich gerade?',x:'Schick die wütende Nachricht nicht ab. Warte 20 Minuten. Wenn nötig, sag: „Ich möchte darüber reden, aber nicht, solange wir beide aufgebracht sind.“'},
+{n:'Angst',p:'Ich habe Angst vor dem, was passieren könnte',b:'eine enge Brust, schnelles Atmen, einen unruhigen Kopf',f:'Etwas in der Zukunft ist ungewiss.',
+ a:[['Das Schlimmste wird ganz sicher passieren.','Das ist eine Vorhersage, keine Tatsache. Das meiste, wovor wir uns fürchten, tritt nie ein.'],['Ich muss jetzt sofort alles lösen.','Ich brauche nur die nächste Stufe, nicht die ganze Treppe.'],['Wenn ich Angst habe, stimmt etwas nicht.','Angst ist ein Alarm des Körpers. Ein Alarm kann laut schrillen, auch wenn es nicht brennt.']],
+ v:'Genau in diesem Moment, genau hier: Geht es mir gut?',x:'Schreib das eine echte Risiko auf, eine Handlung, die es verringert, und einen Zeitpunkt, um es zu überprüfen. Dann kehr zu dem zurück, was vor dir liegt.'},
+{n:'Grübeln',p:'Ich kann nicht aufhören, etwas durchzuspielen',b:'einen schweren Kopf, Druck hinter den Augen',f:'Eine Erinnerung oder offene Frage kommt immer wieder.',
+ a:[['Wenn ich es noch einmal durchdenke, finde ich die Antwort.','Die letzten fünfzig Durchläufe haben nichts Neues gebracht. Der nächste wird es auch nicht.'],['Ich muss wissen, was sie wirklich gemeint haben.','Ich kann sie fragen oder akzeptieren, dass ich es nicht weiß.'],['Das muss wichtig sein, weil es immer wiederkommt.','Wiederholung ist eine Gewohnheit des Kopfes, kein Zeichen von Wahrheit.']],
+ v:'Ein Gedanke darf zu Besuch kommen, ohne dass ich ihm Tee serviere.',x:'Schreib die Frage einmal auf, damit der Kopf sie nicht festhalten muss. Dann mach fünf Minuten lang eine einfache körperliche Tätigkeit.'},
+{n:'Respektlosigkeit',p:'Jemand hat mich oder meinen Rat ignoriert',b:'Kränkung, Hitze, den Drang, mich zu beweisen',f:'Jemand hat nicht geantwortet oder war nicht meiner Meinung.',
+ a:[['Die respektieren mich nicht.','Ich kenne ihre Gründe nicht. Beschäftigt, abgelenkt oder einfach anderer Meinung: Alles ist möglich.'],['Die müssen auf mich hören.','Ihre Entscheidungen gehören ihnen. Meine gehören mir.'],['Mein Wert hängt davon ab, dass sie zustimmen.','Mein Wert steigt oder fällt nicht mit einer Antwort.']],
+ v:'Reagiere ich auf das, was sie getan haben, oder auf das, was ich daraus gemacht habe?',x:'Frag einmal ruhig: „Kannst du mir helfen, deine Sicht zu verstehen?“ Wenn es so weitergeht, setz eine klare Grenze.'},
+{n:'Stress im Job',p:'Ich bin überlastet oder wurde kritisiert',b:'Druck, flache Atmung, den Drang zu hetzen',f:'Es gibt eine Frist, viel Arbeit oder ein Feedback.',
+ a:[['Alles muss perfekt und sofort erledigt sein.','Nicht alles ist dringend. Meist zählen heute nur ein oder zwei Dinge wirklich.'],['Diese Kritik heißt, dass ich nicht gut genug bin.','Feedback betrifft ein Stück Arbeit, nicht mich als ganzen Menschen.'],['Wenn ich langsamer mache, falle ich zurück.','Hetzen macht Fehler. Eine ruhige Minute spart eine Stunde.']],
+ v:'Was ist heute das eine Wichtigste?',x:'Wähl die eine wichtigste Aufgabe und fang damit an. Frag deine Führungskraft: „Was davon ist diese Woche am wichtigsten?“'},
+{n:'Trauer oder Verlust',p:'Ich habe etwas oder jemanden Wichtiges verloren',b:'Schwere in der Brust, Tränen, Müdigkeit',f:'Ich habe etwas oder jemanden verloren, der mir viel bedeutet hat.',
+ a:[['Dieser Schmerz hört nie auf.','Trauer kommt in Wellen. Wellen steigen, und sie fallen auch wieder.'],['Ich sollte längst darüber hinweg sein.','Trauer hat keine Frist. Traurigkeit zeigt, wie viel es dir bedeutet hat.'],['Nie wieder wird etwas gut sein.','Da spricht das heutige Gefühl über all meine Morgen.']],
+ v:'Kann ich die Traurigkeit da sein lassen, ohne eine Geschichte über meine ganze Zukunft hinzuzufügen?',x:'Trink ein Glas Wasser. Schreib einem Menschen, dem du vertraust. Tu etwas Sanftes: einen kurzen Spaziergang, Musik, frische Luft.'},
+{n:'Reue oder Schuld',p:'Ich habe einen Fehler gemacht',b:'ein flaues Gefühl im Magen, den Drang, mich zu verstecken',f:'Ich habe etwas getan, das ich lieber nicht getan hätte.',
+ a:[['Ich bin ein schlechter Mensch.','Ich bin ein Mensch, der einen Fehler gemacht hat, wie jeder Mensch, der je gelebt hat.'],['Ich kann mir nicht verzeihen.','Mich selbst zu bestrafen repariert nichts. Lernen und Wiedergutmachen schon.'],['Alle werden für immer schlecht von mir denken.','Menschen erinnern sich eher daran, wie ich mit einem Fehler umgehe, als an den Fehler selbst.']],
+ v:'Was kann ich wiedergutmachen, lernen oder nächstes Mal verhindern?',x:'Steh dazu. Entschuldige dich, wenn es passt. Schreib eine Änderung auf, damit es nicht wieder passiert.'},
+{n:'Vergleichen',p:'Jemand anderes hat, was ich mir wünsche',b:'Enge, eine unruhige Unzufriedenheit',f:'Jemand anderes hat etwas, das ich gern hätte.',
+ a:[['Ihr Erfolg heißt, dass ich versagt habe.','Ihr Gewinn nimmt meinem Weg nichts weg.'],['Ich hänge im Leben hinterher.','Ich vergleiche mein Inneres mit ihren Höhepunkten von außen.'],['Das ist nicht fair.','Vielleicht nicht. Aber der Groll kostet mich, nicht sie.']],
+ v:'Kann ich mich für sie freuen, wenigstens ein bisschen? Spür, wie sich das im Vergleich zum Neid anfühlt.',x:'Benenne den Wert hinter dem Neid (Wachstum, Sicherheit, Anerkennung) und mach heute einen kleinen Schritt darauf zu.'},
+{n:'Geldsorgen',p:'Geld oder Sicherheit machen mir Sorgen',b:'einen Knoten im Bauch, rasende „Was wäre, wenn“-Gedanken',f:'Es gibt eine Rechnung, Schulden oder ein unsicheres Einkommen.',
+ a:[['Ich werde alles verlieren.','Das ist der Katastrophenfilm im Kopf. Was sind die echten Zahlen?'],['Ich muss heute alles in Ordnung bringen.','Geldprobleme löst man mit Plänen, Schritt für Schritt, nicht mit Sorgen um 2 Uhr nachts.'],['Ich bin ein Versager, weil ich in dieser Lage bin.','Geldprobleme sind häufig und lösbar. Sie messen nicht meinen Wert.']],
+ v:'Welche Zahlen kenne ich wirklich, und was fehlt mir noch?',x:'Schreib drei Dinge auf: was fällig ist, wann, und was du hast. Dann führ ein Telefonat mit einem Gläubiger, einer Beratung oder einer kostenlosen Schuldenberatung.'},
+{n:'Körperliche Schmerzen',p:'Schmerzen oder Beschwerden belasten mich',b:'die Empfindung selbst und das Verkrampfen darum herum',f:'Es gibt eine echte Empfindung in meinem Körper.',
+ a:[['Das hört nie auf.','Schmerz verändert sich von Moment zu Moment. Er pulsiert, verschiebt sich, lässt ein wenig nach.'],['Ich halte das nicht aus.','Ich muss nur diesem einen Moment begegnen. Und dann diesem.'],['Da muss etwas Schlimmes sein.','Sorge legt eine zweite Schicht darauf. Wenn Beschwerden neu, stark oder anhaltend sind, lass es abklären, dann lass die Sorge ruhen.']],
+ v:'Schmerz ist der erste Pfeil. Angst und Widerstand sind der zweite. Den ersten kann ich nicht immer entfernen, aber ich kann aufhören, den zweiten hinzuzufügen.',x:'Entspann die Muskeln rund um den Schmerz und verändere deine Position. Hol dir ärztliche Hilfe bei neuen, starken oder anhaltenden Beschwerden.'},
+{n:'Einsamkeit',p:'Ich fühle mich allein oder abgelehnt',b:'einen Schmerz, eine Leere',f:'Ich fühle mich abgeschnitten, oder jemand hat mich zurückgewiesen.',
+ a:[['Niemand interessiert sich für mich.','Das ist ein Gefühl, keine Umfrage. Manche würden sich freuen, von mir zu hören.'],['Das wird immer so bleiben.','Das ist eine Phase, kein Urteil.'],['Mich zu melden wäre peinlich.','Die meisten Menschen freuen sich, wenn jemand an sie denkt.']],
+ v:'Ist das eine Tatsache über alle Menschen, oder ein Schluss aus diesem einen Moment?',x:'Schick eine Nachricht ohne Druck: „Hab heute an dich gedacht. Wie geht es dir?“'},
+{n:'Ungewollte Veränderung',p:'Etwas hat sich gegen meinen Willen verändert',b:'Widerstand, Anspannung, Unglauben',f:'Etwas hat sich verändert, das ich nicht wollte.',
+ a:[['Das hätte nicht passieren dürfen.','Es ist passiert. Gegen eine Tatsache anzukämpfen kostet Energie, die ich für den nächsten Schritt brauche.'],['Vorher war alles besser.','Alles verändert sich, auch diese neue Situation.'],['Ich habe jede Kontrolle verloren.','Ich habe die Kontrolle über diese eine Sache verloren. Meine Reaktion wähle ich immer noch selbst.']],
+ v:'Eine Tatsache anzunehmen heißt nicht, sie gutzuheißen. Es ist einfach der Ausgangspunkt.',x:'Benenne eine Sache, die du annimmst, und eine kleine Sache, die du ändern kannst. Erledige die kleine Sache heute.'}]},
+
+si:{
+lead:'විනාඩි තුනක් පමණ කාලයකින් රත් වූ, කනස්සල්ලෙන් පිරුණු හෝ එකම සිතුවිල්ලක හිර වූ සිත සිසිල් කරගන්න. ඇත්තටම සිදු වූයේ කුමක්දැයි බලන්න, සිත එයට එකතු කරන දේ බිම තබන්න, ඊළඟට ගත යුතු සන්සුන් පියවරක් තෝරාගන්න.',
+quick:'පළමුව මා සන්සුන් කරන්න · තත්පර 60',full:'පියවරෙන් පියවර · විනාඩි 3–5',
+words:['සන්සුන්','සිසිල්','උණුසුම්','රත්','ඉතා රත්'],outOf:'/ 10',
+names:['සිත පරීක්ෂා කිරීම','සිරුර සිසිල් කිරීම','අමතර ඊතල හඳුනාගැනීම','හැඟීම වෙනස් වන හැටි','ප්‍රතිචාරය තෝරාගැනීම','නැවත පරීක්ෂාව','ඔබේ සැලැස්ම'],
+stepOf:(i,n)=>`පියවර ${i} / 7 · ${n}`,back:'ආපසු',
+s0h:'මේ මොහොතේ ඔබව රත් කරන්නේ මොකක්ද?',feel:(p,b)=>`${p}. ඔබට දැනෙන්න පුළුවන්: ${b}.`,body:'මේ හැඟීම ඔබේ සිරුරේ කොතැනද දැනෙන්නේ?',hot:'එය කොතරම් රත්ද?',
+next0:'මුලින් සිරුර සිසිල් කරමු',next0q:'සිදු වූ දේ බලමු',small0:'උදව් නොවන ඕනෑම දෙයක් මඟ හරින්න. ඔබ ආරක්ෂිත නැත්නම්, මුලින්ම උදව් ලබාගන්න (පහත බලන්න).',
+aria:'එය කොතරම් රත්ද, 0 සිට 10 දක්වා',sc0:'0 · සන්සුන්',sc10:'10 · දරාගත නොහැකි',
+s1h:'මුලින්ම සිරුර සිසිල් කරන්න.',s1p:'රත් වූ සිතක් ජීවත් වන්නේ රත් වූ සිරුරක. දිගට හුස්ම පිට කිරීමෙන් ස්නායු පද්ධතියට "දැන් සන්සුන් වෙන්න පුළුවන්" කියා පණිවිඩයක් යනවා. හැඟීම දැන්ම වෙනස් කරන්න අවශ්‍ය නැහැ.',
+br:['සෙමින් හුස්ම · ඇතුළට 4, පිටතට 6','දෙවරක් ඇතුළට, දිගට පිටතට','ඉන්ද්‍රියයන් භාවිත කරන්න කැමතියි'],
+groundT:'වටපිට බලා, එකින් එක සලකුණු කරන්න:',ground:['ඔබට පෙනෙන දේවල් 5ක්','ඔබට ස්පර්ශ කළ හැකි දේවල් 4ක්','ඔබට ඇසෙන ශබ්ද 3ක්','ඔබට දැනෙන සුවඳ 2ක්','ඔබට දැනෙන සෙමින් ගත් එක් හුස්මක්'],
+btSlow:'නාසයෙන් සෙමින් 4ක් ගණන් කරන තුරු හුස්ම ගන්න, ඉන්පසු 6ක් ගණන් කරන තුරු සෙමින් පිට කරන්න. ඉහත ගෝලය අනුගමනය කරන්න.',btSigh:'නාසයෙන් හුස්ම ගන්න, ඊට උඩින් තවත් කෙටි හුස්මක් ගන්න, ඉන්පසු කටින් දිගට, සෙමින් සුසුමක් ලෙස පිට කරන්න.',
+start:'තත්පර 60 අරඹන්න',small1:'හුස්ම රඳවා ගන්න එපා. කරකැවිල්ලක් දැනුණොත් නවත්වන්න. ඇස් ඇරගෙන සිටියාට කමක් නැහැ.',quickNext:'දැන් සිසිල්. පියවරෙන් පියවර යමු',next1:'සිදු වූ දේ බලමු',
+bIn:'හුස්ම ගන්න',bInMore:'…තව ටිකක්',bSigh:'දිගට පිට කරන්න',bOut:'හුස්ම පිට කරන්න',left:s=>`තත්පර ${s}ක් ඉතිරියි`,bDone:'අවසන්. දැන් ඔබේ සිරුරට දැනෙන හැටි බලන්න.',
+s2h:'එක් ඊතලයක් වැදුණා. ඔබේ සිත තවත් කීයක් එකතු කරනවාද?',
+s2p:'යමක් රිදවන විට, <strong>පළමු ඊතලය</strong> තිබෙනවා: ඇත්තටම සිදු වූ දේ. ඉන්පසු සිත බොහෝ විට <strong>දෙවන ඊතල</strong> විදිනවා: කතන්දර, ඉල්ලීම්, අනාවැකි. ඒවා සාමාන්‍යයෙන් වැඩියෙන් රිදවනවා, ඒවා ඔබට බිම තබන්න පුළුවන්.',
+first:'පළමු ඊතලය · කැමරාවකට පෙනෙන දේ',second:'දෙවන ඊතල · ඔබ සිතන ඒවා ඔබන්න',check:'පරීක්ෂා කරන්න:',dropped:'ඊතලය බිම තැබුවා.',dropBtn:'මේ ඊතලය බිම තබන්න',openBtn:'ඔව්, මම මෙහෙම හිතනවා',
+dropMsg:(n,l)=>`ඔබ ඊතල ${n}ක් බිම තැබුවා. ${l?'':'දැන් ඉතිරිව ඇත්තේ පළමු ඊතලය පමණයි, එය ඔබට කළමනාකරණය කළ හැකියි.'}`,
+none:'මේ කිසිවක් ගැළපෙන්නේ නැත්නම්, පහතින් ඔබේම එකක් ලියන්න.',own:'මගේ සිත එකතු කරන තවත් සිතුවිල්ලක්:',opt:'අවශ්‍ය නම් පමණක්',stuck:'තවමත් සිතුවිල්ලක හිර වෙලාද? කාඩ්පතට පහළින් ඇති "අතහැරීමට ක්‍රම පහ" විවෘත කරන්න.',next2:'හැඟීම නිරීක්ෂණය කරමු',
+s3h:'හැඟීම වෙනස් වන හැටි බලන්න.',s3p:'හැඟීම් ස්ථිර දේවල් නොවෙයි. ඒවා කාලගුණය වගේ. තත්පර 40ක් පමණ, විද්‍යාඥයෙක් වගේ කුතුහලයෙන් එය නිකම්ම බලා සිටින්න.',
+watch:'නිරීක්ෂණය අරඹන්න · තත්පර 40',sec:s=>`තත්පර ${s}`,wDone:'අවසන්. දැන් පහත ප්‍රශ්නයට පිළිතුරු දෙන්න: එය හරියටම එසේමද?',
+s3q:'විනාඩියකට පෙර තිබුණු ආකාරයටම එය තිබෙනවාද?',chg:['වැඩියි','ඒ වගේමයි','ටිකක් අඩුයි','ගොඩක් අඩුයි'],
+chgMsg:['එහෙම වෙනවා. තදබල හැඟීම් අඩු වෙන්න කලින් ටිකක් ඉහළ යන්න පුළුවන්. ඔබ එය පැහැදිලිව දුටුවා, ඒක තමයි මේ හැකියාව. දිගටම සෙමින් හුස්ම පිට කරන්න.','හොඳින් බලන්න: ස්ථිර යැයි පෙනෙන හැඟීමක් වුවත් සැලෙනවා, වෙනස් වෙනවා. දැන් ඔබ එහි ගිලී නැහැ, ඔබ එය බලා සිටිනවා.','ඔබ ඔබේම ඇසින් දුටුවා: මේ හැඟීම වෙනස් වෙනවා. එය සදාකාලික නැහැ, එය ඔබ නොවෙයි.'],
+see:'වෙනත් කෝණයකින් බලන්න',next3:'මගේ ප්‍රතිචාරය තෝරමු',
+s4h:'හෙට ගැන සතුටු විය හැකි ප්‍රතිචාරයක් තෝරන්න.',can:'මට මෙයට බලපෑමක් කළ හැකිද?',yes:'ඔව්, අවම වශයෙන් කොටසකට',no:'නැහැ, එය මගේ පාලනයෙන් පිටත',
+yesMsg:'එසේ නම් කුඩා, යථාර්ථවාදී පියවරක් ගන්න. මුළු ප්‍රශ්නයම අද විසඳන්න අවශ්‍ය නැහැ.',noMsg:'එසේ නම් කළ යුත්තේ පිළිගැනීමයි. පිළිගැනීම යනු අනුමත කිරීම, අත්හැරීම හෝ ඔබේ සීමාවන් අත්හැරීම නොවෙයි. එයින් ඔබට කළ හැකි දේ සඳහා ශක්තිය නිදහස් වෙනවා.',
+prac:'ප්‍රායෝගික ඊළඟ පියවරක්',my:'මගේ ඊළඟ පියවර',myHint:'(ඉහත එක භාවිත කරන්න, නැත්නම් ඔබේම එකක් ලියන්න)',before:'යමක් කියන්න හෝ යවන්න පෙර, මම පරීක්ෂා කරනවා:',
+checks:['එය සත්‍යයි','එය ප්‍රයෝජනවත්','එය කර්කශ නැතිව, මෘදුව කියනවා','මෙය සුදුසු වේලාවයි','කියන අතරේ මම අනෙක් පුද්ගලයාට සුබ පතනවා'],
+chkAll:'පරීක්ෂා පහම සාර්ථකයි. සන්සුන්ව ඉදිරියට යන්න.',chkSome:n=>`5න් ${n}යි. එකක් අසාර්ථක නම්, වචන, වේලාව හෝ සැලැස්ම වෙනස් කරන්න.`,chkNone:'එය සත්‍ය, ප්‍රයෝජනවත්, මෘදු, සුදුසු වේලාවේ සහ කරුණාවෙන් නොවේ නම්, එය පසුවට තබන්න පුළුවන්.',next4:'මගේ උෂ්ණත්වය නැවත බලමු',
+s5h:'දැන් කොතරම් රත්ද?',s5p:b=>`ඔබ පටන් ගත්තේ <strong>${b} / 10</strong> සිට. අවංකව නැවත ඇගයීම් කරන්න; ඕනෑම පිළිතුරක් ප්‍රයෝජනවත්.`,
+kindH:'අවශ්‍ය නම්: එක් කරුණාවන්ත පැතුමක්',kindP:'යහපත් කැමැත්ත කෝපය සහ බිය ඇතුළතින්ම සිසිල් කරනවා. නිහඬව කියන්න: <em>"මට සැනසිල්ලක් වේවා. අනෙක් පුද්ගලයාටත් සැනසිල්ලක් වේවා."</em>',kindChk:'මම එය කළා',next5:'මගේ සැලැස්ම බලමු',
+down:d=>`ඔබ ලකුණු ${d}කින් සිසිල් වුණා.`,same:'උෂ්ණත්වය එසේමයි, නමුත් දැක්ම පැහැදිලියි.',up:'එය වැඩි වුණා. ඒ ගැන ඔබටම කරුණාවෙන් ඉන්න.',
+mDown:'උදව් වූයේ කුමක්දැයි මතක තබාගන්න, ඊළඟ වතාවේ නැවත භාවිත කරන්න.',mSame:'වෙනසක් නැති වීම තොරතුරක් මිස අසාර්ථකත්වයක් නොවෙයි. තවත් වටයක් හුස්ම ගන්න, නැත්නම් ඔබ විශ්වාස කරන කෙනෙකු සමඟ කතා කරන්න.',mUp:'මෙය උදව් නොවේ නම් අභ්‍යාසය නවත්වන්න. ඔබ විශ්වාස කරන කෙනෙකු අමතන්න; පීඩාව දැඩි නම්, පහත සහාය කොටස බලන්න.',
+dH:'ඔබ බිම තැබූ ඊතල',nH:'ඔබේ ඊළඟ පියවර',copyPlan:'මගේ සැලැස්ම පිටපත් කරන්න',another:'තවත් සිසිල් කිරීමේ වටයක්',newS:'නව වාරයක්',cpNote:'ඔබ පිටපත් කරන තුරු ඔබේ සැලැස්ම ඔබේ උපාංගයේම තිබෙනවා.',copied:'පිටපත් කළා.',copyFail:'මෙහි පිටපත් කිරීම අවහිර විය. තෝරා පිටපත් කරන්න: ',
+plan:['Clear Mind · මගේ සැලැස්ම','තත්ත්වය','දැනුණු තැන','උෂ්ණත්වය','සිදු වූ දේ','බිම තැබූ ඊතල','මගේම අමතර සිතුවිල්ල','ඊළඟ පියවර'],
+prompts:['මේ මොහොතේ එය ඔබේ සිරුරේ කොතැනද?','එය කෙබඳුද: රත්, තද, බර, හිරිවැටෙන ගතියක්?','එය එකම ඝන දෙයක්ද, නැත්නම් එය චලනය වෙමින් ගැහෙනවාද?','මෘදුව නම් කරන්න: "මේ කෝපයයි", "මේ බියයි".','බලන්න: එය පැමිණියා, එය වෙනස් වෙනවා, එය පහව යනවා.'],
+parts:['පපුව','උගුර','බඩ','හකු','උරහිස්','හිස','අත්','මුළු සිරුරම','හරියට දන්නේ නැහැ'],
+habits:['විනාඩි දෙකක් සෙමින් හුස්ම ගැනීම','එක් හැඟීමකට ප්‍රතික්‍රියා නොකර බලා සිටීම','එක් "දෙවන ඊතල" සිතුවිල්ලක් හඳුනාගැනීම','එක් කරුණාවන්ත ක්‍රියාවක් කිරීම','හදවතින්ම ස්තූතියි කීම'],
+ways:[['වෙනුවට දමන්න','වඩුවෙක් රළු ඇණයක් සිනිඳු ඇණයකින් තට්ටු කර ඉවත් කරනවා වගේ, ඒ සිතුවිල්ල වෙනුවට වඩා කරුණාවන්ත, ප්‍රයෝජනවත් සිතුවිල්ලක් දමන්න.'],['එහි මිල බලන්න','අහන්න: මේ සිතුවිල්ල මාව කොහෙටද ගෙනියන්නේ? එය මට සහ වටේ අයට කරන්නේ මොකක්ද? මිල දුටු විට එහි ග්‍රහණය ලිහිල් වෙනවා.'],['අවධානය වෙනතකට','හිතාමතාම අවධානය වෙනතකට යොමු කරන්න: වටපිටාව, ඔබේ අත්, සරල වැඩක්. ඒ සමඟ සටන් කරන්න අවශ්‍ය නැහැ, එයට ආහාර දීම නවත්වන්න පමණයි.'],['වේගය අඩු කරන්න','සිතුවිල්ල තල්ලු කරන්නේ මොකක්දැයි බලා එය ලිහිල් කරන්න. දුවන කෙනෙක් මුලින් ඇවිදිනවා, ඊට පස්සේ නවතිනවා, ඊට පස්සේ වාඩි වෙනවා වගේ.'],['ස්ථිර "දැන් නෙවෙයි"','එය තවමත් ඇතුළු වෙන්න තල්ලු කරනවා නම්, සන්සුන්ව නමුත් ස්ථිරව ඇතුළතින් කියන්න: "නැහැ. දැන් නෙවෙයි." ඉන්පසු ඔබ කරමින් සිටි දෙයට ආපසු යන්න.']],
+waysSum:'සිතුවිල්ලක හිර වෙලාද? එය අතහැරීමට ක්‍රම පහක්',habitsSum:'දෛනික පුහුණුව: අවශ්‍ය වන්නට පෙර හැකියාව ගොඩනඟන්න',habitsNote:'සලකුණු අද දවස සඳහා මේ බ්‍රවුසරයේ පමණක් තබා ගැනේ.',
+shareSum:'Clear Mind කෙනෙකු සමඟ බෙදාගන්න',shareP:'මෙය ඔබට උදව් වූවා නම්, සගයෙකුට, මිතුරෙකුට හෝ ඔබේ කණ්ඩායමට ද උදව් විය හැකියි.',shareLi:'LinkedIn හි බෙදාගන්න',copyLink:'සබැඳිය පිටපත් කරන්න',
+helpSum:'මෙම මාර්ගෝපදේශය ප්‍රමාණවත් නොවන විට',helpP:'ඔබ අනතුරක සිටී නම්, හෝ ඔබට හෝ වෙනත් අයෙකුට හානියක් කළ හැකි නම්, දැන්ම හදිසි සේවා හෝ උපකාරක දුරකථනයක් අමතන්න. ශ්‍රී ලංකාව: 1926 (ජාතික මානසික සෞඛ්‍ය උපකාරක සේවාව, නොමිලේ, පැය 24), 1333 (CCCline), ගිලන් රථ 1990, පොලිසිය 119. ස්විට්සර්ලන්තය: 143, හදිසි 144. ජර්මනිය: 0800 111 0 111, හදිසි 112. එක්සත් රාජධානිය: 116 123. දැඩි හෝ සති ගණනක් පවතින පීඩාවක් ඇත්නම්, කරුණාකර වෛද්‍යවරයෙකු හෝ උපදේශකයෙකු හමුවන්න. හිංසනය ඉවසීමට හෝ වෛද්‍ය ප්‍රතිකාර ප්‍රමාද කිරීමට කිසිවිටෙක මෙය භාවිත නොකරන්න.',
+srcSum:'මෙම අදහස් පැමිණෙන්නේ කොහෙන්ද',srcP:'මෙම අභ්‍යාස පැරණි, ප්‍රායෝගික සිත පිළිබඳ ඉගැන්වීම් ඇසුරින් සකස් කර ඇත: "ඊතල දෙක" (වේදනාව සහ අප එයට එකතු කරන දුක), හැඟීම් වෙනස් වන හැටි බැලීම, හිර වූ සිතුවිලි අතහැරීමට ක්‍රම පහ, සහ කතා කිරීමට පෙර පරීක්ෂා පහ. කිසිදු විශ්වාසයක් අවශ්‍ය නැහැ: සෑම අදහසක්ම ඔබේම අත්දැකීමෙන් පරීක්ෂා කර, ක්‍රියාත්මක වන දේ පමණක් තබාගන්න. මෙය ස්වයං-උපකාරක මෙවලමක් මිස ප්‍රතිකාරයක් හෝ චිකිත්සාවක් නොවේ.',srcL:'මුල් පාඨ:',
+footer:'නොමිලේ · ගිණුමක් නැහැ · ලුහුබැඳීමක් නැහැ · ඔබ ලියන කිසිවක් ඔබේ උපාංගයෙන් පිටව යන්නේ නැහැ',
+cases:[
+{n:'කෝපය',p:'කවුරුහරි මට අපහාස කළා හෝ මාව කලබල කළා',b:'මුහුණේ රස්නයක්, තද වූ හකු, ආපසු පහර දීමේ ආශාව',f:'කවුරුහරි මා අකමැති දෙයක් කිව්වා හෝ කළා.',
+ a:[['ඔවුන් මාව රිදවන්නම හිතාමතා එහෙම කළා.','සමහරවිට. නැත්නම් ඔවුන් නොසැලකිලිමත්ව, ආතතියෙන් හෝ වැරදීමකින් එහෙම කළා විය හැකියි. මම තවම දන්නේ නැහැ.'],['මම දැන්ම පිළිතුරු දිය යුතුයි.','ඉක්මන් පිළිතුරු බොහෝ විට පසුතැවෙන ඒවායි. පසුව පිළිතුරු දීමත් කමක් නැහැ.'],['මම මෙය අත්හැරියොත් මම දුර්වලයි.','සන්සුන්ව සිටීම ශක්තියයි. මට තවමත් සන්සුන්ව පැහැදිලි සීමාවක් තබන්න පුළුවන්.']],
+ v:'කෝපය මුලින්ම ගිනි ගන්නේ මගේම නිවසේ. දැන් පිළිස්සෙන්නේ කවුද?',x:'කෝපයෙන් ලියූ පණිවිඩය යවන්න එපා. විනාඩි 20ක් ඉන්න. අවශ්‍ය නම් කියන්න: "මට මේ ගැන කතා කරන්න ඕනේ, නමුත් අපි දෙන්නම කලබලෙන් ඉන්න වෙලාවක නෙවෙයි."'},
+{n:'කාංසාව',p:'මට සිදු විය හැකි දේ ගැන බයයි',b:'තද වූ පපුව, වේගවත් හුස්ම, නොසන්සුන් සිත',f:'අනාගතයේ යමක් අවිනිශ්චිතයි.',
+ a:[['නරකම දේ අනිවාර්යයෙන්ම සිදු වෙනවා.','ඒක අනාවැකියක්, කරුණක් නොවෙයි. අප බිය වන බොහෝ දේවල් කිසිදා සිදු නොවෙනවා.'],['මම හැම දෙයක්ම දැන්ම විසඳිය යුතුයි.','මට අවශ්‍ය ඊළඟ පඩිය පමණයි, මුළු පඩිපෙළම නොවෙයි.'],['කාංසාවක් දැනෙනවා කියන්නේ මොකක්හරි වැරදියි.','කාංසාව සිරුරේ අනතුරු සීනුවක්. ගින්නක් නැතිවත් අනතුරු සීනුව හයියෙන් නාද වෙන්න පුළුවන්.']],
+ v:'මේ මොහොතේ, මෙතන, මම හොඳින්ද?',x:'සැබෑ අවදානම එකක්, එය අඩු කරන එක් ක්‍රියාවක් සහ එය නැවත සලකා බැලීමට වේලාවක් ලියන්න. ඉන්පසු ඔබ ඉදිරියේ ඇති දෙයට ආපසු යන්න.'},
+{n:'අධික සිතීම',p:'මට එකම දේ නැවත නැවත සිතීම නවත්වන්න බැහැ',b:'බර හිසක්, ඇස් පිටුපස තදබවක්',f:'මතකයක් හෝ විසඳී නැති ප්‍රශ්නයක් නැවත නැවත එනවා.',
+ a:[['තව එක පාරක් හිතුවොත් මට පිළිතුර හම්බවෙයි.','අන්තිම පනස් වතාවේදීම අලුත් තොරතුරක් ලැබුණේ නැහැ. ඊළඟ වතාවේදීත් ලැබෙන්නේ නැහැ.'],['ඔවුන් ඇත්තටම අදහස් කළේ මොකක්දැයි මම දැනගත යුතුයි.','මට ඔවුන්ගෙන් අහන්න පුළුවන්, නැත්නම් නොදැන සිටීම පිළිගන්න පුළුවන්.'],['මෙය නැවත නැවත එන නිසා මෙය වැදගත් විය යුතුයි.','නැවත නැවත ඒම සිතේ පුරුද්දක් මිස සත්‍යයේ ලකුණක් නොවෙයි.']],
+ v:'සිතුවිල්ලකට මා ළඟට ඇවිත් යන්න පුළුවන්; මම එයට ආගන්තුක සත්කාර කරන්න ඕනේ නැහැ.',x:'ප්‍රශ්නය එක් වරක් ලියා තබන්න, එවිට සිතට එය අල්ලාගෙන සිටීම නවත්වන්න පුළුවන්. ඉන්පසු විනාඩි පහක් සරල ශාරීරික වැඩක් කරන්න.'},
+{n:'අගෞරවය',p:'කවුරුහරි මාව හෝ මගේ උපදෙස් නොසලකා හැරියා',b:'රිදීම, රස්නය, මා ගැන ඔප්පු කිරීමේ ආශාව',f:'කවුරුහරි පිළිතුරු දුන්නේ නැහැ, නැත්නම් මා සමඟ එකඟ වුණේ නැහැ.',
+ a:[['ඔවුන් මට ගරු කරන්නේ නැහැ.','ඔවුන්ගේ හේතු මම දන්නේ නැහැ. කාර්යබහුල වීම, අවධානය වෙනතක තිබීම හෝ නිකම්ම එකඟ නොවීම, ඕනෑම එකක් විය හැකියි.'],['ඔවුන් මට ඇහුම්කන් දිය යුතුයි.','ඔවුන්ගේ තේරීම් ඔවුන්ගේ. මගේ තේරීම් මගේ.'],['මගේ වටිනාකම රඳා පවතින්නේ ඔවුන්ගේ එකඟත්වය මතයි.','කෙනෙකුගේ පිළිතුර අනුව මගේ වටිනාකම ඉහළ පහළ යන්නේ නැහැ.']],
+ v:'මම ප්‍රතික්‍රියා කරන්නේ ඔවුන් කළ දෙයටද, නැත්නම් එහි තේරුම ලෙස මම තීරණය කළ දෙයටද?',x:'එක් වරක් සන්සුන්ව අහන්න: "ඔබේ අදහස තේරුම් ගන්න මට උදව් කරන්න පුළුවන්ද?" එය දිගටම සිදු වෙනවා නම්, පැහැදිලි සීමාවක් තබන්න.'},
+{n:'රැකියා ආතතිය',p:'රැකියාවේදී මට වැඩ වැඩියි, නැත්නම් විවේචනය වුණා',b:'පීඩනය, නොගැඹුරු හුස්ම, ඉක්මන් කිරීමේ ආශාව',f:'කාල සීමාවක්, වැඩ බරක් හෝ ප්‍රතිචාරයක් තිබෙනවා.',
+ a:[['හැම දෙයක්ම පරිපූර්ණව, දැන්ම කළ යුතුයි.','හැම දෙයක්ම හදිසි නැහැ. සාමාන්‍යයෙන් අද ඇත්තටම වැදගත් වන්නේ දේවල් එකක් හෝ දෙකක් පමණයි.'],['මේ විවේචනයෙන් කියවෙන්නේ මම මදි කියලා.','ප්‍රතිචාරය වැඩ කොටසක් ගැන මිස මගේ මුළු පුද්ගලයා ගැන නොවෙයි.'],['මම වේගය අඩු කළොත් මම පසුපසට වැටෙනවා.','ඉක්මන් කිරීම වැරදි ඇති කරනවා. සන්සුන් විනාඩියක් පැයක් ඉතිරි කරනවා.']],
+ v:'අද වඩාත්ම වැදගත් එකම දේ මොකක්ද?',x:'වඩාත්ම වැදගත් එකම කාර්යය තෝරා එය පටන් ගන්න. ඔබේ කළමනාකරුගෙන් අහන්න: "මේ සතියේ මේවායින් වැඩියෙන්ම වැදගත් මොකක්ද?"'},
+{n:'දුක හෝ අහිමි වීම',p:'මට වැදගත් දෙයක් හෝ කෙනෙක් අහිමි වුණා',b:'පපුවේ බරක්, කඳුළු, වෙහෙස',f:'මට වටිනා දෙයක් හෝ කෙනෙක් අහිමි වුණා.',
+ a:[['මේ වේදනාව කවදාවත් ඉවර වෙන්නේ නැහැ.','ශෝකය රළ වගේ එනවා. රළ නැඟෙනවා, ඒවා බැසත් යනවා.'],['මම මේ වෙනකොට මෙයින් ගොඩ ඇවිත් තිබිය යුතුයි.','ශෝකයට නියමිත දිනයක් නැහැ. දුකෙන් පෙන්වන්නේ එය කොතරම් වටිනවාද කියලයි.'],['ආයෙත් කවදාවත් කිසිම දෙයක් හොඳ වෙන්නේ නැහැ.','ඒ කතා කරන්නේ අද දවසේ හැඟීම, මගේ සියලු හෙට දවස් ගැන.']],
+ v:'මගේ මුළු අනාගතය ගැන කතාවක් එකතු නොකර, දුකට මෙතන ඉන්න ඉඩ දෙන්න මට පුළුවන්ද?',x:'වතුර වීදුරුවක් බොන්න. ඔබ විශ්වාස කරන එක් අයෙකුට පණිවිඩයක් යවන්න. එක් මෘදු දෙයක් කරන්න: කෙටි ඇවිදීමක්, සංගීතය, නැවුම් වාතය.'},
+{n:'පසුතැවීම හෝ වරදකාරී හැඟීම',p:'මම වැරැද්දක් කළා',b:'බඩ ගිලෙන හැඟීමක්, සැඟවීමේ ආශාව',f:'නොකළා නම් හොඳයි කියා සිතෙන දෙයක් මම කළා.',
+ a:[['මම නරක මිනිහෙක්.','මම වැරැද්දක් කළ මිනිසෙක්, ලෝකයේ ජීවත් වූ හැම මිනිසෙක්ම වගේ.'],['මට මටම සමාව දෙන්න බැහැ.','මටම දඬුවම් කිරීමෙන් කිසිවක් හැදෙන්නේ නැහැ. ඉගෙනීමෙන් සහ නිවැරදි කිරීමෙන් එය සිදු වෙනවා.'],['හැමෝම සදහටම මා ගැන නරකට හිතයි.','මිනිසුන් වැරැද්දට වඩා මතක තබා ගන්නේ මම එයට ප්‍රතිචාර දක්වන ආකාරයයි.']],
+ v:'මට නිවැරදි කරන්න, ඉගෙන ගන්න, හෝ ඊළඟ වතාවේ වළක්වන්න පුළුවන් මොනවාද?',x:'එය පිළිගන්න. සුදුසු නම් සමාව ඉල්ලන්න. එය නැවත සිදු නොවීමට එක් වෙනසක් ලියා තබන්න.'},
+{n:'සංසන්දනය',p:'මට ඕනේ දේ වෙන කෙනෙකුට තිබෙනවා',b:'තදබවක්, නොසන්සුන් අසතුටක්',f:'මා කැමති දෙයක් වෙනත් අයෙකුට තිබෙනවා.',
+ a:[['ඔවුන්ගේ සාර්ථකත්වයෙන් කියවෙන්නේ මම අසාර්ථකයි කියලා.','ඔවුන්ගේ ජයග්‍රහණය මගේ මාවතෙන් කිසිවක් ගන්නේ නැහැ.'],['මම ජීවිතයේ පසුපසින් ඉන්නේ.','මම සංසන්දනය කරන්නේ මගේ ඇතුළත, ඔවුන්ගේ පිටතට පෙනෙන හොඳම මොහොතවල් සමඟයි.'],['මේක සාධාරණ නැහැ.','සමහරවිට නැහැ. නමුත් අමනාපයේ මිල ගෙවන්නේ මම, ඔවුන් නොවෙයි.']],
+ v:'ඔවුන් ගැන ටිකක් හෝ සතුටු වෙන්න මට පුළුවන්ද? ඊර්ෂ්‍යාවට සාපේක්ෂව එය දැනෙන හැටි බලන්න.',x:'ඊර්ෂ්‍යාව පිටුපස ඇති වටිනාකම නම් කරන්න (වර්ධනය, ආරක්ෂාව, පිළිගැනීම), ඒ දෙසට අද එක් කුඩා පියවරක් තබන්න.'},
+{n:'මුදල් ගැන කනස්සල්ල',p:'මුදල් හෝ ආරක්ෂාව ගැන මට කනස්සල්ලයි',b:'බඩේ ගැටයක්, දුවන "එහෙම වුණොත්" සිතුවිලි',f:'බිලක්, ණයක් හෝ අවිනිශ්චිත ආදායමක් තිබෙනවා.',
+ a:[['මට හැම දෙයක්ම නැති වෙයි.','ඒ සිතේ නරකම චිත්‍රපටයයි. ඇත්ත සංඛ්‍යා මොනවාද?'],['මම අද මේ ඔක්කොම හදාගත යුතුයි.','මුදල් ප්‍රශ්න විසඳෙන්නේ සැලසුම් මගින්, පියවරෙන් පියවර; පාන්දර 2ට කනස්සල්ලෙන් නොවෙයි.'],['මේ තත්ත්වයේ ඉන්න නිසා මම අසාර්ථකයෙක්.','මුදල් ගැටලු සාමාන්‍යයි, විසඳිය හැකියි. ඒවා මගේ වටිනාකම මනින්නේ නැහැ.']],
+ v:'මම ඇත්තටම දන්නා සංඛ්‍යා මොනවාද, අඩුව තිබෙන්නේ මොනවාද?',x:'දේවල් තුනක් ලියන්න: ගෙවිය යුතු දේ, කවදාද, සහ ඔබ සතුව ඇති දේ. ඉන්පසු ණය හිමියෙකුට, උපදේශකයෙකුට හෝ නොමිලේ ණය උපදෙස් දෙන සේවාවකට එක් ඇමතුමක් ගන්න.'},
+{n:'ශාරීරික වේදනාව',p:'වේදනාව හෝ අපහසුව මාව පීඩාවට පත් කරනවා',b:'සංවේදනයම, සහ ඒ වටා සිරුර තද කරගැනීම',f:'මගේ සිරුරේ සැබෑ සංවේදනයක් තිබෙනවා.',
+ a:[['මේක කවදාවත් ඉවර වෙන්නේ නැහැ.','වේදනාව මොහොතින් මොහොත වෙනස් වෙනවා. එය ගැහෙනවා, මාරු වෙනවා, ටිකක් ලිහිල් වෙනවා.'],['මට මේක දරාගන්න බැහැ.','මට මුහුණ දෙන්න තියෙන්නේ මේ එක මොහොතට පමණයි. ඊට පස්සේ මේකට.'],['මොකක්හරි භයානක දෙයක් වැරදිලා ඇති.','කනස්සල්ල දෙවන ස්ථරයක් එකතු කරනවා. රෝග ලක්ෂණ අලුත්, දැඩි හෝ දිගුකාලීන නම්, පරීක්ෂා කරගන්න; ඉන්පසු කනස්සල්ලට විවේක දෙන්න.']],
+ v:'වේදනාව පළමු ඊතලයයි. බිය සහ ප්‍රතිරෝධය දෙවැන්නයි. පළමුවැන්න සෑම විටම ඉවත් කරන්න මට බැරි වුණත්, දෙවැන්න එකතු කිරීම නවත්වන්න පුළුවන්.',x:'වේදනාව වටා ඇති මාංශ පේශි ලිහිල් කර, ඉරියව්ව වෙනස් කරන්න. අලුත්, දැඩි හෝ දිගුකාලීන රෝග ලක්ෂණ සඳහා වෛද්‍ය ප්‍රතිකාර ලබාගන්න.'},
+{n:'තනිකම',p:'මට හුදෙකලා බවක් හෝ ප්‍රතික්ෂේප වූ බවක් දැනෙනවා',b:'වේදනාවක්, හිස්බවක්',f:'මට අනෙක් අයගෙන් වෙන් වූ බවක් දැනෙනවා, නැත්නම් කවුරුහරි මාව ප්‍රතික්ෂේප කළා.',
+ a:[['කිසිවෙක් මා ගැන තකන්නේ නැහැ.','ඒක හැඟීමක්, සමීක්ෂණයක් නොවෙයි. මගෙන් ඇසීමට සතුටු වන අය ඉන්නවා.'],['හැමදාම මෙහෙමයි.','මේක කාල පරිච්ඡේදයක්, දඬුවමක් නොවෙයි.'],['කතා කරන්න ගියොත් ලැජ්ජාවක් වෙයි.','කවුරුහරි තමන්ව මතක් කළ විට බොහෝ දෙනා සතුටු වෙනවා.']],
+ v:'මේක හැමෝම ගැන ඇත්තක්ද, නැත්නම් මේ එක මොහොතෙන් ගත් නිගමනයක්ද?',x:'පීඩනයක් නැති එක් පණිවිඩයක් යවන්න: "අද ඔයාව මතක් වුණා. කොහොමද?"'},
+{n:'අකමැති වෙනසක්',p:'මගේ කැමැත්තට එරෙහිව යමක් වෙනස් වුණා',b:'ප්‍රතිරෝධය, තදබව, අවිශ්වාසය',f:'මා නොකැමති වෙනසක් සිදු වුණා.',
+ a:[['මේක සිදු නොවිය යුතුව තිබුණා.','එය සිදු වුණා. කරුණකට එරෙහිව සටන් කිරීම ඊළඟ පියවරට මට අවශ්‍ය ශක්තිය නාස්ති කරනවා.'],['කලින් තිබුණේ වඩා හොඳට.','හැම දෙයක්ම වෙනස් වෙනවා, මේ අලුත් තත්ත්වයත් ඇතුළුව.'],['මට සම්පූර්ණයෙන්ම පාලනය නැති වුණා.','මට පාලනය නැති වුණේ මේ එක දෙයක් ගැන. මගේ ප්‍රතිචාරය තවමත් මම තෝරනවා.']],
+ v:'කරුණක් පිළිගැනීම එය අනුමත කිරීම නොවෙයි. එය හුදෙක් මම පටන් ගන්නා තැනයි.',x:'පිළිගත යුතු එක් දෙයක් සහ ඔබට වෙනස් කළ හැකි එක් කුඩා දෙයක් නම් කරන්න. කුඩා දෙය අද කරන්න.'}]}
+};
+const U={
+en:{sos:'Help now',close:'Close',start:'Start',startSub:'3 minutes. One tap at a time.',tag:'Cool a hot mind',
+ rate1:'How hot do you feel?',rate2:'How hot now?',levels:['Calm','Warm','Hot','Very hot','Boiling'],
+ bIn:'In',bOut:'Out',bSub:'Breathe with the circle',skip:'Skip',done:'Done, next',
+ topic:'What is it about?',fact:'What happened:',isMind:'Is your mind saying this?',yes:'Yes',no:'No',drop:'Drop this thought',
+ watchH:'Just watch the feeling',wp:['Where is it?','Hot? Tight? Heavy?','Is it moving?','It is changing…'],soft:'Is it softer now?',chg:['Stronger','Same','Softer'],
+ stepH:'Your one next step',stepOk:'I will do this',own:'Write my own',
+ speakH:'Before you speak or send:',icons:['True','Helpful','Kind','Right time'],allYes:'All yes',wait:'Not yet: wait',
+ down:'You cooled down',same:'Same heat. That is okay.',up:'Still hot. Talk to someone you trust.',yourStep:'Your step',waitNote:'Wait before you speak.',
+ wish:'Wish them well: “May we both be at ease.”',copy:'Copy my step',again:'Breathe again',restart:'Start over',copied:'Copied.',copyFail:'Copy blocked. Your step: ',waBtn:'Share on WhatsApp',waSend:'Send to a friend on WhatsApp',madeBy:'Made by',waText:'Feeling stressed or angry? This free 3-minute tool helps you cool down, one tap at a time. No account, nothing stored:'},
+de:{sos:'Hilfe jetzt',close:'Schließen',start:'Start',startSub:'3 Minuten. Immer nur ein Tipp.',tag:'Einen heißen Kopf abkühlen',
+ rate1:'Wie heiß fühlst du dich?',rate2:'Wie heiß jetzt?',levels:['Ruhig','Warm','Heiß','Sehr heiß','Kochend'],
+ bIn:'Ein',bOut:'Aus',bSub:'Atme mit dem Kreis',skip:'Überspringen',done:'Fertig, weiter',
+ topic:'Worum geht es?',fact:'Was passiert ist:',isMind:'Sagt dein Kopf das gerade?',yes:'Ja',no:'Nein',drop:'Gedanken ablegen',
+ watchH:'Beobachte nur das Gefühl',wp:['Wo ist es?','Heiß? Eng? Schwer?','Bewegt es sich?','Es verändert sich…'],soft:'Ist es jetzt schwächer?',chg:['Stärker','Gleich','Schwächer'],
+ stepH:'Dein nächster Schritt',stepOk:'Das mache ich',own:'Eigenen schreiben',
+ speakH:'Bevor du etwas sagst oder schickst:',icons:['Wahr','Hilfreich','Freundlich','Richtige Zeit'],allYes:'Alles ja',wait:'Noch nicht: warten',
+ down:'Du bist abgekühlt',same:'Gleich heiß. Das ist okay.',up:'Noch heiß. Sprich mit jemandem, dem du vertraust.',yourStep:'Dein Schritt',waitNote:'Warte, bevor du sprichst.',
+ wish:'Wünsch Gutes: „Mögen wir beide zur Ruhe kommen.“',copy:'Schritt kopieren',again:'Noch einmal atmen',restart:'Neu starten',copied:'Kopiert.',copyFail:'Kopieren blockiert. Dein Schritt: ',waBtn:'Auf WhatsApp teilen',waSend:'An Freunde auf WhatsApp senden',madeBy:'Entwickelt von',waText:'Gestresst oder wütend? Dieses kostenlose 3-Minuten-Tool hilft dir, ruhig zu werden, ein Tipp nach dem anderen. Kein Konto, nichts wird gespeichert:'},
+si:{sos:'දැන් උදව්',close:'වසන්න',start:'අරඹන්න',startSub:'විනාඩි 3යි. වරකට එක් ස්පර්ශයක්.',tag:'රත් වූ සිත සිසිල් කරන්න',
+ rate1:'ඔබට කොතරම් රත්ද?',rate2:'දැන් කොතරම් රත්ද?',levels:['සන්සුන්','උණුසුම්','රත්','ඉතා රත්','උතුරනවා'],
+ bIn:'ඇතුළට',bOut:'පිටතට',bSub:'කවය සමඟ හුස්ම ගන්න',skip:'මඟ හරින්න',done:'අවසන්, ඊළඟට',
+ topic:'මේ මොකක් ගැනද?',fact:'සිදු වූ දේ:',isMind:'ඔබේ සිත මෙහෙම කියනවාද?',yes:'ඔව්',no:'නැහැ',drop:'මේ සිතුවිල්ල බිම තබන්න',
+ watchH:'හැඟීම නිකම්ම බලන්න',wp:['එය කොහෙද?','රත්ද? තදද? බරද?','එය චලනය වෙනවාද?','එය වෙනස් වෙනවා…'],soft:'දැන් එය අඩුද?',chg:['වැඩියි','එසේමයි','අඩුයි'],
+ stepH:'ඔබේ ඊළඟ එක පියවර',stepOk:'මම මෙය කරනවා',own:'මගේම එකක් ලියන්න',
+ speakH:'යමක් කියන්න හෝ යවන්න පෙර:',icons:['සත්‍යයි','ප්‍රයෝජනවත්','කරුණාවන්ත','සුදුසු වේලාව'],allYes:'සියල්ල ඔව්',wait:'තවම නැහැ: ඉන්න',
+ down:'ඔබ සිසිල් වුණා',same:'එකම උෂ්ණත්වය. කමක් නැහැ.',up:'තවමත් රත්. ඔබ විශ්වාස කරන කෙනෙකු සමඟ කතා කරන්න.',yourStep:'ඔබේ පියවර',waitNote:'කතා කිරීමට පෙර ඉන්න.',
+ wish:'සුබ පතන්න: "අප දෙදෙනාටම සැනසිල්ල වේවා."',copy:'පියවර පිටපත් කරන්න',again:'නැවත හුස්ම',restart:'නැවත අරඹන්න',copied:'පිටපත් කළා.',copyFail:'පිටපත් කිරීම අවහිරයි. ඔබේ පියවර: ',waBtn:'WhatsApp හි බෙදාගන්න',waSend:'මිතුරෙකුට WhatsApp මගින් යවන්න',madeBy:'නිර්මාණය කළේ',waText:'ආතතියෙන් හෝ කෝපයෙන්ද? මේ නොමිලේ ලැබෙන විනාඩි 3ක මෙවලම, එක් ස්පර්ශයකින් එක් පියවරක් ලෙස සිත සිසිල් කරගන්න උදව් කරනවා. ගිණුමක් නැහැ, කිසිවක් ගබඩා වෙන්නේ නැහැ:'}};
+const ICONS=['😠','😰','🌀','👎','💼','💔','😔','⚖️','💰','🤕','🫂','🍂'];
+const LV=[2,4,6,8,10];
+const FLOW=['rate1','breathe','topic','arrows','watch','step','speak','rate2','result'];
+const LANGS=['en','de','si'];let lang='en';
+try{const h=location.hash.slice(1),s=localStorage.getItem('clear-mind-lang'),n=(navigator.language||'').slice(0,2);lang=LANGS.includes(h)?h:LANGS.includes(s)?s:LANGS.includes(n)?n:'en'}catch{}
+const t=()=>({...T[lang],...U[lang]});
+const S={scr:'home',hist:[],before:6,after:null,c:0,ai:0,open:false,drop:0,cool:0,chg:-1,act:'',ownOpen:false,wait:false};
+let timer=null;const $=q=>document.querySelector(q),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STOPS=[[0,'#2b9cc4'],[2,'#3aa6c6'],[4,'#f2b84b'],[6,'#ef8a3c'],[8,'#e2552e'],[10,'#c62f1e']];
+const hue=v=>{v=Math.max(0,Math.min(10,v));for(let k=1;k<STOPS.length;k++){const[a,ca]=STOPS[k-1],[b,cb]=STOPS[k];if(v<=b){const p=Math.round((v-a)/(b-a)*100);return `color-mix(in oklab,${cb} ${p}%,${ca})`}}return STOPS[5][1]};
+const heat=()=>S.scr==='result'||S.scr==='rate2'?(S.after??S.before-S.cool):S.before-S.cool;
+const orb=(cls='',txt='')=>`<div class="orb ${cls}" id="orb" style="--c:${hue(heat())}" aria-hidden="true">${txt}</div>`;
+function stop(){clearInterval(timer);clearTimeout(timer);timer=null}
+function show(scr,push=true){stop();if(push&&S.scr!==scr)S.hist.push(S.scr);S.scr=scr;render();window.scrollTo({top:0,behavior:'auto'});$('#h')?.focus({preventScroll:true})}
+function next(){if(S.scr==='breathe'&&S.hist.at(-1)==='result')return show('result');show(FLOW[FLOW.indexOf(S.scr)+1]||'result')}
+function render(){const x=t(),c=x.cases[S.c];let h='';
+ const i=FLOW.indexOf(S.scr);$('#dots').innerHTML=i<0?'':FLOW.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('');
+ $('#back').hidden=!S.hist.length||S.scr==='home';
+ const levels=k=>`<div class="levels">${LV.map((v,j)=>`<button data-a="rate" data-k="${k}" data-n="${v}"><i style="--c:${hue(v)}"></i>${x.levels[j]}</button>`).join('')}</div>`;
+ if(S.scr==='home')h=`<div class="screen">${orb('big')}<h1>Clear Mind</h1><p class="sub">${x.tag}</p><div class="end"><button class="go" data-a="next" id="h">${x.start} →</button><p class="sub">${x.startSub}</p><p class="sub" style="font-size:14px">${x.madeBy} <a href="https://janaka.me/" target="_blank" rel="noopener">janaka.me</a></p></div></div>`;
+ else if(S.scr==='rate1'||S.scr==='rate2')h=`<div class="screen">${orb()}<h2 id="h" tabindex="-1">${S.scr==='rate1'?x.rate1:x.rate2}</h2><div class="end">${levels(S.scr)}</div></div>`;
+ else if(S.scr==='breathe')h=`<div class="screen">${orb('big',x.bIn)}<h2 id="h" tabindex="-1">${x.bSub}</h2><div class="pips" id="pips">${'<i></i>'.repeat(6)}</div><div class="end"><button class="go" data-a="next" id="bdone" hidden>${x.done} →</button><button class="quiet" data-a="next" id="bskip">${x.skip}</button></div></div>`;
+ else if(S.scr==='topic')h=`<div class="screen"><h2 id="h" tabindex="-1">${x.topic}</h2><div class="tiles">${x.cases.map((k,j)=>`<button data-a="topic" data-n="${j}"><b aria-hidden="true">${ICONS[j]}</b>${k.n}</button>`).join('')}</div></div>`;
+ else if(S.scr==='arrows'){const [q,r]=c.a[S.ai];h=`<div class="screen">${orb()}<p class="fact"><strong>${x.fact}</strong> ${c.f}</p><h2 id="h" tabindex="-1">${x.isMind}</h2>
+ <div class="card ${S.open?'ok':''}" id="card">“${q}”${S.open?`<small>${r}</small>`:''}</div>
+ <div class="pips">${c.a.map((_,j)=>`<i class="${j<S.ai?'d':''}"></i>`).join('')}</div>
+ <div class="end">${S.open?`<button class="go" data-a="drop">${x.drop} ✕</button>`:`<div class="two"><button class="yes" data-a="ayes">${x.yes}</button><button data-a="ano">${x.no}</button></div>`}</div></div>`}
+ else if(S.scr==='watch')h=`<div class="screen">${orb('big')}<h2 id="h" tabindex="-1">${x.watchH}</h2><p class="card ok" id="wp" style="font-size:22px">${x.wp[0]}</p><div class="end" id="wend" hidden><h2>${x.soft}</h2><div class="levels" style="grid-template-columns:repeat(3,1fr)">${x.chg.map((k,j)=>`<button data-a="chg" data-n="${j}"><b style="font-size:28px">${['⬆','➖','⬇'][j]}</b>${k}</button>`).join('')}</div></div><button class="quiet" data-a="wskip" id="wskip">${x.skip}</button></div>`;
+ else if(S.scr==='step')h=`<div class="screen">${orb()}<h2 id="h" tabindex="-1">${x.stepH}</h2><div class="card ok">${esc(S.act.trim()||c.x)}</div>
+ ${S.ownOpen?`<textarea id="own" rows="2" data-k="act" aria-label="${x.own}">${esc(S.act)}</textarea>`:`<button class="quiet" data-a="own">✎ ${x.own}</button>`}<div class="end"><button class="go" data-a="next">${x.stepOk} ✓</button></div></div>`;
+ else if(S.scr==='speak')h=`<div class="screen"><h2 id="h" tabindex="-1">${x.speakH}</h2><div class="icons">${x.icons.map((k,j)=>`<div><b aria-hidden="true">${['✔️','🤝','💙','⏰'][j]}</b>${k}?</div>`).join('')}</div><div class="end"><button class="go" data-a="speak" data-n="0">${x.allYes} ✓</button><button data-a="speak" data-n="1">${x.wait}</button></div></div>`;
+ else{const d=S.before-S.after;h=`<div class="screen">${orb('big')}<div class="score" id="h" tabindex="-1">${S.before} → ${S.after}</div><h2>${d>0?x.down:d===0?x.same:x.up}</h2>
+ <div class="card ok"><small style="margin:0 0 6px">${x.yourStep}</small>${esc(S.act.trim()||c.x)}${S.wait?`<small>⏰ ${x.waitNote}</small>`:''}</div><p class="sub">${x.wish}</p>
+ <div class="end"><a class="btn go wa" href="${wa()}" target="_blank" rel="noopener">💬 ${x.waSend}</a><button data-a="copy">${x.copy}</button><div class="two"><button data-a="again">${x.again}</button><button data-a="restart">${x.restart}</button></div><p class="sub" id="cp"></p></div></div>`}
+ app.innerHTML=h;
+ if(S.scr==='breathe')breathe();if(S.scr==='watch')watch();
+}
+function breathe(){const x=t(),o=$('#orb');let n=0,inp=true;
+ const step=()=>{if(!$('#orb'))return;if(inp){o.className='orb big in';o.textContent=x.bIn;timer=setTimeout(()=>{inp=false;step()},4000)}
+ else{o.className='orb big out';o.textContent=x.bOut;timer=setTimeout(()=>{n++;S.cool=Math.min(2,n/3);o.style.setProperty('--c',hue(heat()));$('#pips').innerHTML=Array.from({length:6},(_,k)=>`<i class="${k<n?'d':''}"></i>`).join('');
+  if(n>=6){o.className='orb big';o.textContent='✓';$('#bdone').hidden=false;$('#bskip').hidden=true;$('#bdone').focus()}else{inp=true;step()}},6000)}};step()}
+function watch(){const x=t();let k=0;const el=$('#wp');timer=setInterval(()=>{k++;if(!el||!el.isConnected)return stop();if(k<4)el.textContent=x.wp[k];else{stop();$('#wend').hidden=false;$('#wskip').hidden=true}},6000)}
+function plan(){const x=t(),c=x.cases[S.c];return `Clear Mind · ${c.n}\n${S.before} → ${S.after}\n${x.yourStep}: ${S.act.trim()||c.x}${S.wait?'\n'+x.waitNote:''}`}
+async function copy(txt,el,ok){try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch{el.textContent=t().copyFail+txt}}
+const link=()=>(SHARE_URL||location.href.split('#')[0])+(lang==='en'?'':'#'+lang);
+const wa=()=>'https://wa.me/?text='+encodeURIComponent(t().waText+'\n'+link());
+let done=[];const key='clear-mind-'+new Date().toLocaleDateString('en-CA');try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function statics(){const x=t();document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>{e.innerHTML=x[e.dataset.t]});
+ document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===lang;b.style.borderColor=on?'var(--water)':'';b.style.fontWeight=on?800:400;b.setAttribute('aria-pressed',on)});
+ $('#ways').innerHTML=x.ways.map(([a,d])=>`<li><strong>${a}.</strong> ${d}</li>`).join('');
+ $('#habits').innerHTML=x.habits.map((h,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-h="${i}" ${done.includes(i)?'checked':''} style="width:22px;height:22px"> ${h}</label>`).join('');
+ $('#wa').href=wa();$('#li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(link())}
+function setLang(l){if(!LANGS.includes(l))return;lang=l;try{localStorage.setItem('clear-mind-lang',l)}catch{}statics();render()}
+document.addEventListener('click',e=>{const lb=e.target.closest('[data-lang]');if(lb)return setLang(lb.dataset.lang);
+ if(e.target.id==='back'){const p=S.hist.pop();if(p){stop();S.scr=p;if(p==='arrows'){S.ai=0;S.open=false}render()}return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,n=+b.dataset.n;
+ if(a==='next')next();
+ else if(a==='rate'){if(b.dataset.k==='rate1'){S.before=n;S.cool=0}else S.after=n;next()}
+ else if(a==='topic'){S.c=n;S.ai=0;S.open=false;S.act='';S.ownOpen=false;next()}
+ else if(a==='ayes'){S.open=true;render()}
+ else if(a==='ano'||a==='drop'){const go=()=>{if(a==='drop'){S.drop++;S.cool=Math.min(3.5,S.cool+0.5)}S.open=false;if(S.ai<2){S.ai++;render()}else next()};
+  if(a==='drop'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){$('#card').classList.add('fly');setTimeout(go,650)}else go()}
+ else if(a==='wskip'){stop();$('#wend').hidden=false;b.hidden=true}
+ else if(a==='chg'){S.chg=n;if(n===2)S.cool=Math.min(4,S.cool+0.5);next()}
+ else if(a==='own'){S.ownOpen=true;render();$('#own')?.focus()}
+ else if(a==='speak'){S.wait=n===1;next()}
+ else if(a==='copy')copy(plan(),$('#cp'),t().copied);
+ else if(a==='again'){S.hist.push('result');S.scr='breathe';render()}
+ else if(a==='restart'){Object.assign(S,{scr:'home',hist:[],before:6,after:null,ai:0,open:false,drop:0,cool:0,chg:-1,act:'',ownOpen:false,wait:false});render()}
+ else if(a==='sos'){$('#ov').hidden=false;$('#ov .go').focus()}
+ else if(a==='closeov'){$('#ov').hidden=true}
+ else if(a==='copylink')copy(link(),$('#linkmsg'),t().copied)});
+document.addEventListener('input',e=>{if(e.target.dataset.k==='act'){S.act=e.target.value}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').hidden=true});
+$('#habits').addEventListener('change',e=>{const i=+e.target.dataset.h;done=e.target.checked?[...done,i]:done.filter(x=>x!==i);try{localStorage.setItem(key,JSON.stringify(done))}catch{}});
+window.addEventListener('hashchange',()=>setLang(location.hash.slice(1)));
+statics();render();
+}
+</script>
+</body></html>
